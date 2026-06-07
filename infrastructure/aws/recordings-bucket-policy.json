@@ -17,6 +17,51 @@
       }
     },
     {
+      "Sid": "DenyUploadsWithoutKmsEncryption",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:PutObject",
+      "Resource": [
+        "arn:aws:s3:::${AWS_RECORDINGS_BUCKET}/recordings/*",
+        "arn:aws:s3:::${AWS_RECORDINGS_BUCKET}/transcripts/*"
+      ],
+      "Condition": {
+        "Null": {
+          "s3:x-amz-server-side-encryption": "true"
+        }
+      }
+    },
+    {
+      "Sid": "DenyUploadsUsingWrongEncryption",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:PutObject",
+      "Resource": [
+        "arn:aws:s3:::${AWS_RECORDINGS_BUCKET}/recordings/*",
+        "arn:aws:s3:::${AWS_RECORDINGS_BUCKET}/transcripts/*"
+      ],
+      "Condition": {
+        "StringNotEquals": {
+          "s3:x-amz-server-side-encryption": "aws:kms"
+        }
+      }
+    },
+    {
+      "Sid": "DenyUploadsWithoutApprovedKmsKey",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:PutObject",
+      "Resource": [
+        "arn:aws:s3:::${AWS_RECORDINGS_BUCKET}/recordings/*",
+        "arn:aws:s3:::${AWS_RECORDINGS_BUCKET}/transcripts/*"
+      ],
+      "Condition": {
+        "StringNotEquals": {
+          "s3:x-amz-server-side-encryption-aws-kms-key-id": "${AWS_KMS_KEY_ARN}"
+        }
+      }
+    },
+    {
       "Sid": "AllowRecorderRoleWriteEncryptedTenantObjects",
       "Effect": "Allow",
       "Principal": {

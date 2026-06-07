@@ -146,3 +146,29 @@ def test_s3_policy_enforces_kms_and_removes_runtime_delete():
     assert "s3:x-amz-server-side-encryption" in policy_text
     assert "${AWS_KMS_KEY_ARN}" in policy_text
     assert "recordings/${TENANT_ID}/*" in policy_text
+
+    deny_statements = {
+        statement["Sid"]: statement
+        for statement in policy["Statement"]
+        if statement["Effect"] == "Deny"
+    }
+    assert "DenyInsecureTransport" in deny_statements
+    assert "DenyUploadsWithoutKmsEncryption" in deny_statements
+    assert "DenyUploadsUsingWrongEncryption" in deny_statements
+    assert "DenyUploadsWithoutApprovedKmsKey" in deny_statements
+
+
+def test_s3_runtime_role_policy_is_tenant_and_region_scoped():
+    policy = json.loads(
+        (ROOT / "infrastructure" / "aws" / "recordings-runtime-role-policy.json").read_text()
+    )
+    policy_text = json.dumps(policy)
+
+    assert "s3:DeleteObject" not in policy_text
+    assert "s3:ListBucket" in policy_text
+    assert "recordings/${TENANT_ID}/*" in policy_text
+    assert "transcripts/${TENANT_ID}/*" in policy_text
+    assert policy_text.count("${AWS_KMS_KEY_ARN}") == 1
+    assert "s3.${AWS_REGION}.amazonaws.com" in policy_text
+    assert "kms:ViaService" in policy_text
+    assert "kms:EncryptionContext:aws:s3:arn" in policy_text

@@ -1,0 +1,56 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListOnlyApprovedTenantPrefixes",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::${AWS_RECORDINGS_BUCKET}",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "recordings/${TENANT_ID}",
+            "recordings/${TENANT_ID}/*",
+            "transcripts/${TENANT_ID}",
+            "transcripts/${TENANT_ID}/*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "ReadAndWriteApprovedTenantObjects",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:AbortMultipartUpload"
+      ],
+      "Resource": [
+        "arn:aws:s3:::${AWS_RECORDINGS_BUCKET}/recordings/${TENANT_ID}/*",
+        "arn:aws:s3:::${AWS_RECORDINGS_BUCKET}/transcripts/${TENANT_ID}/*"
+      ]
+    },
+    {
+      "Sid": "UseRecordingsKmsKeyThroughS3",
+      "Effect": "Allow",
+      "Action": [
+        "kms:Decrypt",
+        "kms:DescribeKey",
+        "kms:Encrypt",
+        "kms:GenerateDataKey"
+      ],
+      "Resource": "${AWS_KMS_KEY_ARN}",
+      "Condition": {
+        "StringEquals": {
+          "kms:ViaService": "s3.${AWS_REGION}.amazonaws.com"
+        },
+        "StringLike": {
+          "kms:EncryptionContext:aws:s3:arn": [
+            "arn:aws:s3:::${AWS_RECORDINGS_BUCKET}/recordings/${TENANT_ID}/*",
+            "arn:aws:s3:::${AWS_RECORDINGS_BUCKET}/transcripts/${TENANT_ID}/*"
+          ]
+        }
+      }
+    }
+  ]
+}

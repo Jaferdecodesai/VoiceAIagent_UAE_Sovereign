@@ -119,7 +119,9 @@ Secret values belong only in the approved secret store or `.env.local`.
 - `output/pdf/AqionVox_Final_MVP_Architecture_and_Agent_Automation_Plan.pdf`
 - `infrastructure/aws/setup-checklist.md`
 - `infrastructure/aws/recordings-bucket-policy.json`
+- `infrastructure/aws/recordings-runtime-role-policy.json`
 - `infrastructure/aws/recordings-lifecycle.json`
+- `docs/handoffs/W1-T2-aws-recording-storage-handoff.md`
 - `docs/Founder_Input_Form.md`
 
 ## Resume Prompt
