@@ -1,0 +1,19 @@
+{
+  "message": {
+    "type": "end-of-call-report",
+    "call": {
+      "id": "vapi_call_sample"
+    },
+    "artifact": {
+      "transcript": "Sample transcript"
+    },
+    "analysis": {
+      "summary": "Caller asked for a human follow-up.",
+      "structuredData": {
+        "intent": "escalation"
+      }
+    }
+  },
+  "tenant_id": "demo",
+  "idempotency_key": "vapi_call_sample_end_report"
+}

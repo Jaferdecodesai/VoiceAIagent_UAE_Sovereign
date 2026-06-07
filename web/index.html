@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AqionVox MVP Console</title>
+    <link rel="stylesheet" href="/web/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary">
+        <div class="brand">
+          <span class="brand-mark">AV</span>
+          <div>
+            <strong>AqionVox</strong>
+            <span>UAE MVP Console</span>
+          </div>
+        </div>
+        <nav>
+          <a class="active" href="#overview">Overview</a>
+          <a href="#timeline">Timeline</a>
+          <a href="#workflows">Workflows</a>
+          <a href="#readiness">Readiness</a>
+        </nav>
+      </aside>
+
+      <main>
+        <section class="topbar">
+          <div>
+            <p class="eyebrow">Pilot Tenant</p>
+            <h1>Arabic-English Voice Receptionist</h1>
+          </div>
+          <div class="actions" aria-label="Demo actions">
+            <button id="simulate-call" type="button">Simulate Call</button>
+            <button id="toggle-status" type="button">Toggle Live</button>
+          </div>
+        </section>
+
+        <section class="hero" id="overview">
+          <img src="/assets/aqionvox-cover-art.png" alt="AqionVox visual identity">
+          <div class="hero-metrics" aria-label="Pilot metrics">
+            <article>
+              <span>Calls</span>
+              <strong id="calls-count">18</strong>
+            </article>
+            <article>
+              <span>Bookings</span>
+              <strong id="bookings-count">7</strong>
+            </article>
+            <article>
+              <span>WhatsApp Sent</span>
+              <strong id="messages-count">14</strong>
+            </article>
+            <article>
+              <span>Live State</span>
+              <strong id="live-state">Staging</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="grid">
+          <article class="panel">
+            <div class="panel-head">
+              <h2>Lead Board</h2>
+              <span>Today</span>
+            </div>
+            <div class="pipeline">
+              <div><span>New</span><strong>5</strong></div>
+              <div><span>Qualified</span><strong>8</strong></div>
+              <div><span>Booked</span><strong>7</strong></div>
+              <div><span>Escalated</span><strong>2</strong></div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h2>Voice Stack</h2>
+              <span>Primary lane</span>
+            </div>
+            <ul class="stack-list">
+              <li><b>Retell</b><span>SIP ingress and call control</span></li>
+              <li><b>Deepgram</b><span>Realtime Arabic-English STT</span></li>
+              <li><b>Jais</b><span>Intent and response policy</span></li>
+              <li><b>ElevenLabs</b><span>Premium bilingual voice</span></li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="grid wide">
+          <article class="panel" id="timeline">
+            <div class="panel-head">
+              <h2>CRM Timeline</h2>
+              <span>Seed demo</span>
+            </div>
+            <ol class="timeline" id="timeline-list"></ol>
+          </article>
+
+          <article class="panel" id="workflows">
+            <div class="panel-head">
+              <h2>Workflow Monitor</h2>
+              <span>n8n</span>
+            </div>
+            <div class="workflow-list">
+              <div><b>Missed-call recovery</b><span class="ok">Healthy</span></div>
+              <div><b>Booking confirmation</b><span class="ok">Healthy</span></div>
+              <div><b>Escalation handoff</b><span class="warn">Pending owner</span></div>
+              <div><b>WhatsApp delivery sync</b><span class="ok">Healthy</span></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel" id="readiness">
+          <div class="panel-head">
+            <h2>Launch Readiness</h2>
+            <span>Blocking gates</span>
+          </div>
+          <div class="gates">
+            <label><input type="checkbox" checked> Security pass</label>
+            <label><input type="checkbox" checked> Observability pass</label>
+            <label><input type="checkbox" checked> Cost alert pass</label>
+            <label><input type="checkbox"> Arabic tone approval</label>
+            <label><input type="checkbox"> Founder go-live approval</label>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/web/app.js"></script>
+  </body>
+</html>

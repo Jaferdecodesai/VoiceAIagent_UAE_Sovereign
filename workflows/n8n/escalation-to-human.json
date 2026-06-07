@@ -1,0 +1,17 @@
+{
+  "name": "AqionVox - Escalation To Human",
+  "trigger": "crm.escalation_requested",
+  "idempotencyKey": "{{ tenant_id }}:{{ conversation_id }}:human_escalation",
+  "steps": [
+    "Verify N8N_WEBHOOK_SECRET",
+    "Create CRM escalation note",
+    "Notify assigned human owner",
+    "Send WhatsApp escalation_received template when opt-in exists",
+    "Update workflow_runs status"
+  ],
+  "retryPolicy": {
+    "maxAttempts": 3,
+    "backoff": "exponential",
+    "deadLetterStatus": "failed"
+  }
+}

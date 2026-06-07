@@ -1,0 +1,12 @@
+{
+  "event": "call_analyzed",
+  "provider": "retell",
+  "call_id": "retell_call_sample",
+  "tenant_id": "demo",
+  "contact_phone": "+971500000000",
+  "intent": "booking",
+  "transcript": "Sample transcript",
+  "recording_url": "https://example.invalid/recording.wav",
+  "agent_summary": "Caller requested an appointment.",
+  "idempotency_key": "retell_call_sample_call_analyzed"
+}

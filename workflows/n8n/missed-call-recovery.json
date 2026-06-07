@@ -1,0 +1,21 @@
+{
+  "name": "AqionVox - Missed Call Recovery",
+  "trigger": "crm.call_ended",
+  "idempotencyKey": "{{ tenant_id }}:{{ conversation_id }}:missed_call_recovery",
+  "steps": [
+    "Verify N8N_WEBHOOK_SECRET",
+    "Fetch contact and latest conversation from Supabase",
+    "If call outcome is missed or abandoned, require contact whatsapp_opt_in=true",
+    "Confirm missed_call_followup is approved in whatsapp_template_registry",
+    "Run WhatsApp gate before enqueueing provider send",
+    "If gate fails, write workflow_runs status blocked_policy and do not send",
+    "If gate passes, enqueue WhatsApp template missed_call_followup",
+    "Write workflow_runs status to Supabase",
+    "Record WhatsApp provider message id when available"
+  ],
+  "retryPolicy": {
+    "maxAttempts": 3,
+    "backoff": "exponential",
+    "deadLetterStatus": "failed"
+  }
+}

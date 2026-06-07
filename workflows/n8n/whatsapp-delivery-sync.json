@@ -1,0 +1,16 @@
+{
+  "name": "AqionVox - WhatsApp Delivery Sync",
+  "trigger": "whatsapp.delivery_webhook",
+  "idempotencyKey": "{{ provider }}:{{ provider_message_id }}:{{ status }}",
+  "steps": [
+    "Verify WHATSAPP_WEBHOOK_SECRET",
+    "Normalize provider delivery status",
+    "Update whatsapp_logs row",
+    "If failed, enqueue retry or human review depending on failure code"
+  ],
+  "retryPolicy": {
+    "maxAttempts": 2,
+    "backoff": "fixed",
+    "deadLetterStatus": "manual_review"
+  }
+}

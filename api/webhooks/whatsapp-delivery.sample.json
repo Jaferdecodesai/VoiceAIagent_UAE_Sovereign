@@ -1,0 +1,9 @@
+{
+  "provider": "whatsapp_provider",
+  "provider_message_id": "wamid.sample",
+  "tenant_id": "demo",
+  "contact_phone": "+971500000000",
+  "status": "delivered",
+  "timestamp": "2026-05-19T00:00:00Z",
+  "idempotency_key": "wamid.sample.delivered"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "AqionVox - Booking Confirmation",
+  "trigger": "crm.booking_created",
+  "idempotencyKey": "{{ tenant_id }}:{{ booking_event_id }}:booking_confirmation",
+  "steps": [
+    "Verify N8N_WEBHOOK_SECRET",
+    "Fetch booking_event and contact from Supabase",
+    "Send WhatsApp booking_confirmation template",
+    "Schedule reminder workflow if scheduled_for exists",
+    "Update whatsapp_logs and workflow_runs"
+  ],
+  "retryPolicy": {
+    "maxAttempts": 3,
+    "backoff": "exponential",
+    "deadLetterStatus": "failed"
+  }
+}

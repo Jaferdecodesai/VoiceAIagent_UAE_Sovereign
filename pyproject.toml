@@ -1,0 +1,17 @@
+[project]
+name = "aqionvox-agent-os"
+version = "0.1.0"
+description = "Agentic implementation operating system for the AqionVox fast-GTM MVP."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+agents = ["openai-agents>=0.4.0"]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+aqionvox-agent-os = "agent_os.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

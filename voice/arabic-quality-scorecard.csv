@@ -1,0 +1,9 @@
+test_id,vertical,language_mix,latency_ms,stt_accuracy_1_5,jais_relevance_1_5,tts_naturalness_1_5,interruption_handling_1_5,escalation_correct,notes,founder_approval
+AQV-001,clinic,ar-en,,,,,,,
+AQV-002,clinic,ar-en,,,,,,,
+AQV-003,real_estate,ar-en,,,,,,,
+AQV-004,real_estate,ar-en,,,,,,,
+AQV-005,concierge,ar-en,,,,,,,
+AQV-006,concierge,ar-en,,,,,,,
+AQV-007,support,ar-en,,,,,,,
+AQV-008,support,ar-en,,,,,,,

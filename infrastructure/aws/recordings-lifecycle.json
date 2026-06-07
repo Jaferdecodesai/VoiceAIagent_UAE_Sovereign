@@ -1,0 +1,30 @@
+{
+  "Rules": [
+    {
+      "ID": "aqionvox-recording-retention",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "recordings/"
+      },
+      "Transitions": [
+        {
+          "Days": 30,
+          "StorageClass": "STANDARD_IA"
+        }
+      ],
+      "Expiration": {
+        "Days": 365
+      }
+    },
+    {
+      "ID": "aqionvox-transcript-retention",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "transcripts/"
+      },
+      "Expiration": {
+        "Days": 365
+      }
+    }
+  ]
+}

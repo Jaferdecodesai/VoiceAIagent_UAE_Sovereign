@@ -1,0 +1,23 @@
+{
+  "provider": "deepgram",
+  "mode": "streaming",
+  "language_strategy": "bilingual_ar_en",
+  "features": {
+    "partial_transcripts": true,
+    "endpointing": "aggressive",
+    "noise_suppression": true,
+    "interruption_support": true
+  },
+  "founder_fields": [
+    "DEEPGRAM_API_KEY",
+    "TARGET_ARABIC_DIALECT",
+    "TEST_AUDIO_FILES",
+    "ACCEPTABLE_LATENCY_MS"
+  ],
+  "validation": [
+    "Authenticate with API key",
+    "Run short Arabic-English sample",
+    "Record latency",
+    "Score transcript accuracy"
+  ]
+}
