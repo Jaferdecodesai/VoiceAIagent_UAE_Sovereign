@@ -4,6 +4,15 @@ This repository contains the implementation control layer for the AqionVox 8-wee
 
 ## Quick Start
 
+The private online repository is:
+
+https://github.com/jafernazeer/AqionVoxUAECompliant
+
+For cross-computer setup and conversation continuity, read:
+
+- `docs/REMOTE_WORKSPACE.md`
+- `docs/CHAT_CONTINUITY.md`
+
 ```bash
 python3 -m agent_os.cli status
 python3 -m agent_os.cli week 1
