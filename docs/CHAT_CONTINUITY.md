@@ -61,52 +61,29 @@ c64e4d1 Initial AqionVox UAE MVP workspace
 
 Continue Week 1 vendor onboarding.
 
-### OpenAI Checkpoint
+### AWS Checkpoint (Completed)
 
-Confirm these statuses without returning the secret value:
+AWS S3, KMS, and IAM user `aqionvox-worker` have been created in `eu-central-1`.
+Bucket policy and lifecycle policies have been updated and applied.
 
-```text
-ACCOUNT_STATUS:
-PAYMENT_STATUS:
-MODEL_ACCESS_STATUS:
-PROJECT_NAME:
-PROJECT_ID:
-VALIDATION_RESULT:
-NEXT_BLOCKER:
-```
-
-### Next Outstanding Vendor: AWS
+### Next Outstanding Vendor: Supabase
 
 Start at:
 
-https://console.aws.amazon.com/
+https://supabase.com/dashboard
 
 Required founder actions:
 
-1. Confirm account ownership and billing.
-2. Enable MFA for root and administrator access.
-3. Select the UAE region, normally `me-central-1`.
-4. Create a private recordings bucket.
-5. Enable S3 Block Public Access and versioning.
-6. Create or select a KMS key.
-7. Configure default SSE-KMS encryption.
-8. Create a least-privilege runtime role.
-9. Apply the repository bucket and lifecycle policies after substituting the
-   approved resource identifiers.
-10. Enable access logging or CloudTrail data events.
+1. Create a new organization and project.
+2. Select the `eu-central-1` (Frankfurt) region to match AWS.
+3. Save the `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_JWT_SECRET` in `.env.local`.
 
 Required non-secret outputs:
 
 ```text
-AWS_ACCOUNT_ID:
-AWS_REGION:
-AWS_RECORDINGS_BUCKET:
-AWS_RECORDINGS_ROLE_ARN:
-AWS_KMS_KEY_ARN:
-TENANT_ID:
-AWS_ADMIN_USER_EMAIL:
-BILLING_ALERT_EMAIL:
-RETENTION_DAYS:
+SUPABASE_URL:
+SUPABASE_ANON_KEY:
+SUPABASE_PROJECT_REGION:
 ```
 
 Secret values belong only in the approved secret store or `.env.local`.
@@ -128,7 +105,7 @@ Secret values belong only in the approved secret store or `.env.local`.
 
 ```text
 Read AGENTS.md, docs/CHAT_CONTINUITY.md, and docs/REMOTE_WORKSPACE.md. Continue
-the AqionVox vendor onboarding workflow from AWS. Guide me through founder-only
+the AqionVox vendor onboarding workflow from Supabase. Guide me through founder-only
 console steps, record only non-secret identifiers and statuses, and implement
 all repository-side configuration and validation that can be completed safely.
 ```

@@ -68,8 +68,7 @@
         "AWS": "${AWS_RECORDINGS_ROLE_ARN}"
       },
       "Action": [
-        "s3:PutObject",
-        "s3:AbortMultipartUpload"
+        "s3:PutObject"
       ],
       "Resource": [
         "arn:aws:s3:::${AWS_RECORDINGS_BUCKET}/recordings/${TENANT_ID}/*",
@@ -81,6 +80,20 @@
           "s3:x-amz-server-side-encryption-aws-kms-key-id": "${AWS_KMS_KEY_ARN}"
         }
       }
+    },
+    {
+      "Sid": "AllowRecorderRoleAbortUploads",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "${AWS_RECORDINGS_ROLE_ARN}"
+      },
+      "Action": [
+        "s3:AbortMultipartUpload"
+      ],
+      "Resource": [
+        "arn:aws:s3:::${AWS_RECORDINGS_BUCKET}/recordings/${TENANT_ID}/*",
+        "arn:aws:s3:::${AWS_RECORDINGS_BUCKET}/transcripts/${TENANT_ID}/*"
+      ]
     },
     {
       "Sid": "AllowRecorderRoleReadTenantObjects",

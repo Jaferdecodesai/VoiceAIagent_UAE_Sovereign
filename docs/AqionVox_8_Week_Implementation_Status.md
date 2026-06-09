@@ -11,7 +11,7 @@ Status definitions:
 
 ### Account ownership
 - `OPENAI_API_KEY`: ______________________________
-- `AWS_ACCOUNT_ID`: ______________________________
+- `AWS_ACCOUNT_ID`: 799093034328
 - `VERCEL_PROJECT_ID`: ______________________________
 - `RETELL_API_KEY`: ______________________________
 - `VAPI_API_KEY`: ______________________________
@@ -23,9 +23,9 @@ Status definitions:
 - `WHATSAPP_PROVIDER`: ______________________________
 
 ### Cloud and deployment
-- `AWS_REGION`: ______________________________
-- `AWS_RECORDINGS_BUCKET`: ______________________________
-- `AWS_RECORDINGS_ROLE_ARN`: ______________________________
+- `AWS_REGION`: eu-central-1
+- `AWS_RECORDINGS_BUCKET`: aqionvox-recordings-eu
+- `AWS_RECORDINGS_ROLE_ARN`: arn:aws:iam::799093034328:user/aqionvox-worker
 - `VERCEL_TEAM_ID`: ______________________________
 - `VERCEL_TOKEN`: ______________________________
 - `APP_BASE_URL`: ______________________________
@@ -61,7 +61,7 @@ Status definitions:
 | Week | Task | What has been completed | Files created | Use case | Pending from creator/founder | Exact required fields from founder |
 | --- | --- | --- | --- | --- | --- | --- |
 | Week 1 | W1-T1: Create vendor accounts | Vendor onboarding packet, account checklists, and handoff created. | `agent_os/accounts.py`<br>`docs/week-1-task-1-account-onboarding.md`<br>`docs/handoffs/W1-T1-account-onboarding-handoff.md` | Guides account creation and credential capture without exposing secrets. | Founder must create/own accounts and complete billing, KYC, 2FA, legal terms, sender approval. | `OPENAI_API_KEY`: ______<br>`AWS_ACCOUNT_ID`: ______<br>`RETELL_API_KEY`: ______<br>`VAPI_API_KEY`: ______<br>`DEEPGRAM_API_KEY`: ______<br>`JAIS_API_KEY`: ______<br>`ELEVENLABS_API_KEY`: ______<br>`SUPABASE_URL`: ______<br>`N8N_BASE_URL`: ______<br>`WHATSAPP_PROVIDER`: ______ |
-| Week 1 | W1-T2: Configure AWS UAE S3 | AWS bucket policy, lifecycle policy, and setup checklist created. | `infrastructure/aws/setup-checklist.md`<br>`infrastructure/aws/recordings-bucket-policy.json`<br>`infrastructure/aws/recordings-lifecycle.json` | Prepares UAE/Middle East recording storage. | Founder must provide AWS account details, approve IAM role, and complete MFA/billing. | `AWS_ACCOUNT_ID`: ______<br>`AWS_REGION`: ______<br>`AWS_RECORDINGS_BUCKET`: ______<br>`AWS_RECORDINGS_ROLE_ARN`: ______<br>`BILLING_ALERT_EMAIL`: ______<br>`RETENTION_DAYS`: ______ |
+| Week 1 | W1-T2: Configure AWS UAE S3 | AWS bucket policy, lifecycle policy, and setup checklist created. | `infrastructure/aws/setup-checklist.md`<br>`infrastructure/aws/recordings-bucket-policy.json`<br>`infrastructure/aws/recordings-lifecycle.json` | Prepares UAE/Middle East recording storage. | Founder must provide AWS account details, approve IAM role, and complete MFA/billing. | `AWS_ACCOUNT_ID`: 799093034328<br>`AWS_REGION`: eu-central-1<br>`AWS_RECORDINGS_BUCKET`: aqionvox-recordings-eu<br>`AWS_RECORDINGS_ROLE_ARN`: arn:aws:iam::799093034328:user/aqionvox-worker<br>`BILLING_ALERT_EMAIL`: ______<br>`RETENTION_DAYS`: ______ |
 | Week 1 | W1-T3: Create Supabase CRM base | Supabase CRM migration exists with core timeline tables and RLS enabled. | `supabase/migrations/001_crm_timeline.sql` | Creates CRM timeline foundation for calls, transcripts, recordings, WhatsApp logs, workflows. | Founder must create Supabase project and provide project URL/service role secret. | `SUPABASE_URL`: ______<br>`SUPABASE_ANON_KEY`: ______<br>`SUPABASE_SERVICE_ROLE_KEY`: ______<br>`SUPABASE_JWT_SECRET`: ______<br>`SUPABASE_PROJECT_REGION`: ______ |
 | Week 1 | W1-T4: Set up Vercel project | Vercel environment group guide and credential registry created. | `vercel/environment-groups.md`<br>`.env.example` | Defines deployment and env var setup for app/webhooks. | Founder must create Vercel project/token and provide project metadata. | `VERCEL_PROJECT_ID`: ______<br>`VERCEL_TEAM_ID`: ______<br>`VERCEL_TOKEN`: ______<br>`APP_BASE_URL`: ______<br>`PRODUCTION_DOMAIN`: ______ |
 | Week 2 | W2-T1: Configure Retell and Vapi workspaces | Retell/Vapi configuration guide created. | `telephony/retell-vapi-config.md` | Defines production Retell and R&D Vapi setup. | Founder must provide API keys, workspace IDs, SIP endpoint, and webhook secrets. | `RETELL_AGENT_NAME`: ______<br>`RETELL_API_KEY`: ______<br>`RETELL_WEBHOOK_SECRET`: ______<br>`RETELL_SIP_ENDPOINT`: ______<br>`VAPI_ASSISTANT_ID`: ______<br>`VAPI_API_KEY`: ______<br>`VAPI_WEBHOOK_SECRET`: ______ |
