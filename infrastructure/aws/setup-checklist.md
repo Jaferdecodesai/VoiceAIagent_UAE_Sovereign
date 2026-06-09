@@ -4,7 +4,7 @@ Owner agent: Cloud Infrastructure Agent.
 
 ## Use Case
 
-Store call recordings, transcript exports, and signed URL references for AqionVox pilots in a UAE/Middle East AWS region where available.
+Store call recordings, transcript exports, and signed URL references for AqionVox pilots in a Europe (Frankfurt) AWS region where available.
 
 ## Required Founder Fields
 
@@ -23,7 +23,7 @@ RETENTION_DAYS:
 ## Implementation Steps
 
 - Confirm AWS account ownership, billing, and MFA.
-- Confirm `AWS_REGION`, default `me-central-1` if available for required services.
+- Confirm `AWS_REGION`, default `eu-central-1` if available for required services.
 - Create private recordings bucket.
 - Enable block public access.
 - Enable bucket versioning.

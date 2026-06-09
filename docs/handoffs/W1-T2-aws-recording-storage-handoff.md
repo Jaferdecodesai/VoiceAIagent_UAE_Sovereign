@@ -12,7 +12,7 @@ https://console.aws.amazon.com/
 ## Founder Navigation
 
 1. Sign in with the approved administrator identity and complete MFA.
-2. Open the region selector and choose **Middle East (UAE) `me-central-1`**.
+2. Open the region selector and choose **Europe (Frankfurt) `eu-central-1`**.
 3. Open **S3 > Buckets > Create bucket**.
 4. Create a globally unique bucket with Block Public Access enabled.
 5. Open the bucket and enable **Properties > Bucket Versioning**.
@@ -36,7 +36,7 @@ keys when the deployment host supports workload identity.
 
 ```text
 AWS_ACCOUNT_ID:
-AWS_REGION: me-central-1
+AWS_REGION: eu-central-1
 AWS_RECORDINGS_BUCKET:
 AWS_RECORDINGS_ROLE_ARN:
 AWS_KMS_KEY_ARN:

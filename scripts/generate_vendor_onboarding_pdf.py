@@ -50,7 +50,7 @@ NAVIGATION: dict[str, str] = {
         "Output needed: project-scoped key status and model access. Key already created locally as aqionvox-mvp-agent-os."
     ),
     "AWS": (
-        "Visit https://console.aws.amazon.com/ -> Billing first -> IAM Identity Center/IAM -> S3 -> create bucket in me-central-1 where available -> KMS -> CloudTrail. "
+        "Visit https://console.aws.amazon.com/ -> Billing first -> IAM Identity Center/IAM -> S3 -> create bucket in eu-central-1 where available -> KMS -> CloudTrail. "
         "Output needed: account ID, bucket, KMS key ARN, runtime role ARN, access key status."
     ),
     "Vercel": (

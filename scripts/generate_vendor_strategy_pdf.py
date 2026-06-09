@@ -50,7 +50,7 @@ VENDORS = [
     VendorBrief(
         "AWS UAE S3",
         "Recording/transcript object storage and signed URL references.",
-        "Used because recordings and transcripts need private, encrypted, region-specific object storage. AWS Middle East UAE is appropriate for a fast MVP when configured with KMS, lifecycle, access logs, private buckets, and least-privilege runtime roles.",
+        "Used because recordings and transcripts need private, encrypted, region-specific object storage. AWS Europe (Frankfurt) is appropriate for a fast MVP when configured with KMS, lifecycle, access logs, private buckets, and least-privilege runtime roles.",
         "Azure UAE Blob Storage, Oracle OCI UAE Object Storage, Core42 sovereign cloud storage, Google Cloud region alternatives where acceptable, or Supabase Storage for low-risk demos.",
         "MinIO or Ceph on UAE-hosted VMs/Kubernetes. Viable for sovereignty, but needs backup, replication, lifecycle, IAM, observability, and operational ownership.",
         "Use AWS UAE S3 for MVP storage with hardened policy; migrate regulated enterprise tenants to Core42/Azure/OCI/self-hosted storage if required.",

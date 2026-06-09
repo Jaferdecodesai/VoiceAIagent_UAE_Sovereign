@@ -70,7 +70,7 @@ The master Claude Code prompt document is useful, but it should not be used unch
 
 - It decomposes the implementation into specialist agents.
 - It makes human checkpoints explicit.
-- It emphasizes AWS `me-central-1`, UAE data residency, secrets, and handoff reports.
+- It emphasizes AWS `eu-central-1`, UAE data residency, secrets, and handoff reports.
 - It covers infrastructure, schema, voice, backend, workflows, prompts, and booking.
 - It treats Claude Code as an implementation worker, not just a writing assistant.
 

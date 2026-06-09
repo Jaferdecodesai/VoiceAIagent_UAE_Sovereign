@@ -16,7 +16,7 @@ Use browser-assisted setup to create or configure the AWS account for AqionVox, 
 
 ## Required Plan / Region
 
-Use Middle East UAE region where supported; default env value is me-central-1.
+Use Europe (Frankfurt) region where supported; default env value is eu-central-1.
 
 ## Automation Steps
 

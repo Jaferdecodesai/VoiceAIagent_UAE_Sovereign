@@ -77,7 +77,7 @@ FINDINGS = [
         "The bucket policy allows GetObject, PutObject, and DeleteObject for the recorder role across all objects, but does not enforce server-side encryption, KMS key usage, object prefix isolation, versioning, or object-lock posture.",
         "A compromised recorder role could delete evidence or access recordings outside its tenant/pilot scope. Unencrypted or incorrectly encrypted uploads could violate enterprise requirements.",
         "Split write/read/delete roles, remove DeleteObject from runtime role, require aws:kms or AES256 on PutObject, restrict prefixes by tenant, enable versioning, access logs, lifecycle, and signed URL expiry under 15 minutes.",
-        "AWS_ACCOUNT_ID; AWS_REGION=me-central-1; AWS_RECORDINGS_BUCKET; AWS_RECORDINGS_ROLE_ARN; AWS_KMS_KEY_ARN; RETENTION_DAYS",
+        "AWS_ACCOUNT_ID; AWS_REGION=eu-central-1; AWS_RECORDINGS_BUCKET; AWS_RECORDINGS_ROLE_ARN; AWS_KMS_KEY_ARN; RETENTION_DAYS",
     ),
     Finding(
         "AQV-SEC-003",
